@@ -1,0 +1,6 @@
+{
+  "name": "Kaveri Medical Institute",
+  "description": "Regulatory-compliant Indian multi-specialty hospital portal with bilingual English/Hindi statutory rate card, NMC doctor registration disclosures, DPDP Act 2023 consent workflows, live bed transparency, Patient Rights Charter, BMW waste log, and Grievance Redressal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
