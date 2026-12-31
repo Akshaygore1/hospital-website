@@ -1,16 +1,10 @@
-import { ArrowRight, Building2, Contrast, FileText, PhoneCall } from 'lucide-react';
+import { ArrowRight, Building2, FileText, PhoneCall } from 'lucide-react';
 import { useState } from 'react';
 import { HOSPITAL_META, UI_COPY } from '../data/hospitalData';
-import type { FontScale, Language } from '../types/hospital';
-import { tr, type BedSummary } from '../utils/hospitalLogic';
+import type { Language } from '../types/hospital';
 
 interface HeroAndRibbonProps {
   lang: Language;
-  fontScale: FontScale;
-  onFontScaleChange: (scale: FontScale) => void;
-  highContrast: boolean;
-  onToggleContrast: () => void;
-  bedSummary: BedSummary;
   savedCount: number;
   onBookClick: () => void;
   onOpenRequests: () => void;
@@ -20,11 +14,6 @@ const HERO_IMAGE = '/src/assets/images/hero_indian_hospital_atrium_1798690063110
 
 export function HeroAndRibbon({
   lang,
-  fontScale,
-  onFontScaleChange,
-  highContrast,
-  onToggleContrast,
-  bedSummary,
   savedCount,
   onBookClick,
   onOpenRequests,
@@ -109,81 +98,20 @@ export function HeroAndRibbon({
         </div>
       </div>
 
-      {/* Full-width 3-column operational & accessibility utility ribbon */}
+      {/* Left-aligned 24x7 Emergency & Trauma strip directly below the hero */}
       <div className="border-t border-border-hairline bg-surface">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border-hairline">
-          {/* 1. 24x7 Emergency */}
-          <div className="py-4 md:pr-6 flex items-center justify-between gap-3">
-            <div>
-              <p className="text-xs font-medium text-emergency flex items-center gap-1.5">
-                <PhoneCall className="w-3.5 h-3.5" aria-hidden="true" />
-                {UI_COPY.ribbon.emergency[lang]}
-              </p>
-              <a
-                href={`tel:${HOSPITAL_META.emergencyPhone.replace(/\s+/g, '')}`}
-                className="mt-1 block font-mono text-sm sm:text-base font-medium text-ink tabular-nums hover:text-emergency transition-colors"
-              >
-                {HOSPITAL_META.emergencyPhone}
-              </a>
-            </div>
-          </div>
-
-          {/* 2. Live Bed Availability */}
-          <a
-            href="#beds"
-            className="py-4 md:px-6 flex flex-col justify-center hover:bg-surface-subtle/60 transition-colors"
-          >
-            <p className="text-xs font-medium text-ink-muted">{UI_COPY.ribbon.beds[lang]}</p>
-            <p className="mt-1 font-mono text-sm sm:text-base font-medium text-ink tabular-nums">
-              {bedSummary.availableBeds} / {bedSummary.totalBeds}
-              <span className="ml-2 text-xs font-sans font-normal text-ink-muted">
-                · {bedSummary.ventilatorsAvailable}{' '}
-                {tr(lang, 'ventilators free', 'वेंटिलेटर उपलब्ध', 'व्हेंटिलेटर उपलब्ध')}
-              </span>
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-4 flex items-center justify-start">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <p className="text-xs sm:text-sm font-medium text-emergency flex items-center gap-1.5">
+              <PhoneCall className="w-4 h-4 shrink-0" aria-hidden="true" />
+              {UI_COPY.ribbon.emergency[lang]}
             </p>
-          </a>
-
-          {/* 3. RPwD / GIGW Reading Accessibility */}
-          <div className="py-4 md:pl-6 flex items-center justify-between gap-3">
-            <span className="text-xs font-medium text-ink-muted">
-              {UI_COPY.ribbon.accessibility[lang]}
-            </span>
-            <div className="flex items-center gap-1.5">
-              <div
-                role="group"
-                aria-label="Text size"
-                className="inline-flex items-center p-1 bg-surface-subtle rounded-md border border-border-hairline"
-              >
-                {(['sm', 'md', 'lg'] as FontScale[]).map((size, idx) => (
-                  <button
-                    key={size}
-                    type="button"
-                    aria-label={size === 'sm' ? 'Smaller text' : size === 'md' ? 'Default text' : 'Larger text'}
-                    aria-pressed={fontScale === size}
-                    onClick={() => onFontScaleChange(size)}
-                    className={`px-2 py-1 text-xs font-medium rounded transition-colors cursor-pointer ${
-                      fontScale === size ? 'bg-surface text-ink shadow-xs' : 'text-ink-muted hover:text-ink'
-                    }`}
-                  >
-                    {idx === 0 ? 'A-' : idx === 1 ? 'A' : 'A+'}
-                  </button>
-                ))}
-              </div>
-              <button
-                type="button"
-                aria-label="Toggle high contrast mode"
-                aria-pressed={highContrast}
-                onClick={onToggleContrast}
-                className={`inline-flex items-center justify-center w-8 h-8 rounded-md border transition-colors cursor-pointer ${
-                  highContrast
-                    ? 'bg-ink text-white border-ink'
-                    : 'bg-surface-subtle text-ink border-border-hairline hover:bg-surface'
-                }`}
-                title={tr(lang, 'High contrast mode', 'उच्च कॉन्ट्रास्ट मोड', 'उच्च कॉन्ट्रास्ट मोड')}
-              >
-                <Contrast className="w-4 h-4" aria-hidden="true" />
-              </button>
-            </div>
+            <a
+              href={`tel:${HOSPITAL_META.emergencyPhone.replace(/\s+/g, '')}`}
+              className="font-mono text-sm sm:text-base font-medium text-ink tabular-nums hover:text-emergency transition-colors whitespace-nowrap"
+            >
+              {HOSPITAL_META.emergencyPhone}
+            </a>
           </div>
         </div>
       </div>

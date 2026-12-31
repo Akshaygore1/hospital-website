@@ -19,7 +19,6 @@ import type {
   AppointmentRecord,
   ComplianceTab,
   DpdpRequestRecord,
-  FontScale,
   GrievanceRecord,
   Language,
 } from './types/hospital';
@@ -32,8 +31,6 @@ import {
 
 export default function App() {
   const [lang, setLang] = useState<Language>('en');
-  const [fontScale, setFontScale] = useState<FontScale>('md');
-  const [highContrast, setHighContrast] = useState(false);
 
   const [doctorDeptFilter, setDoctorDeptFilter] = useState('all');
   const [tariffDeptFilter, setTariffDeptFilter] = useState('all');
@@ -55,13 +52,6 @@ export default function App() {
 
   const bedSummary = useMemo(() => calculateBedSummary(BED_WARDS), []);
 
-  useEffect(() => {
-    document.documentElement.setAttribute('data-font-scale', fontScale);
-  }, [fontScale]);
-
-  useEffect(() => {
-    document.documentElement.classList.toggle('high-contrast', highContrast);
-  }, [highContrast]);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -170,11 +160,6 @@ export default function App() {
       <main id="main-content" className="flex-1">
         <HeroAndRibbon
           lang={lang}
-          fontScale={fontScale}
-          onFontScaleChange={setFontScale}
-          highContrast={highContrast}
-          onToggleContrast={() => setHighContrast((prev) => !prev)}
-          bedSummary={bedSummary}
           savedCount={savedCount}
           onBookClick={() => handleBookClick()}
           onOpenRequests={() => setRequestsOpen(true)}
