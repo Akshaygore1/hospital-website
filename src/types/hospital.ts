@@ -1,4 +1,4 @@
-export type Language = 'en' | 'hi';
+export type Language = 'en' | 'hi' | 'mr';
 
 export type FontScale = 'sm' | 'md' | 'lg';
 
@@ -11,6 +11,7 @@ export type RightsCategory = 'all' | 'billing' | 'consent' | 'emergency';
 export interface LocalizedText {
   en: string;
   hi: string;
+  mr: string;
 }
 
 export interface BedWard {

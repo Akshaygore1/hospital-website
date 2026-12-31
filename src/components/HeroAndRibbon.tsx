@@ -2,11 +2,10 @@ import { ArrowRight, Building2, Contrast, FileText, PhoneCall } from 'lucide-rea
 import { useState } from 'react';
 import { HOSPITAL_META, UI_COPY } from '../data/hospitalData';
 import type { FontScale, Language } from '../types/hospital';
-import type { BedSummary } from '../utils/hospitalLogic';
+import { tr, type BedSummary } from '../utils/hospitalLogic';
 
 interface HeroAndRibbonProps {
   lang: Language;
-  onLanguageChange: (lang: Language) => void;
   fontScale: FontScale;
   onFontScaleChange: (scale: FontScale) => void;
   highContrast: boolean;
@@ -21,7 +20,6 @@ const HERO_IMAGE = '/src/assets/images/hero_indian_hospital_atrium_1798690063110
 
 export function HeroAndRibbon({
   lang,
-  onLanguageChange,
   fontScale,
   onFontScaleChange,
   highContrast,
@@ -111,11 +109,11 @@ export function HeroAndRibbon({
         </div>
       </div>
 
-      {/* Full-width 4-column operational & accessibility utility ribbon */}
+      {/* Full-width 3-column operational & accessibility utility ribbon */}
       <div className="border-t border-border-hairline bg-surface">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-border-hairline">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border-hairline">
           {/* 1. 24x7 Emergency */}
-          <div className="py-4 sm:pr-6 flex items-center justify-between gap-3">
+          <div className="py-4 md:pr-6 flex items-center justify-between gap-3">
             <div>
               <p className="text-xs font-medium text-emergency flex items-center gap-1.5">
                 <PhoneCall className="w-3.5 h-3.5" aria-hidden="true" />
@@ -133,51 +131,20 @@ export function HeroAndRibbon({
           {/* 2. Live Bed Availability */}
           <a
             href="#beds"
-            className="py-4 sm:px-6 flex flex-col justify-center hover:bg-surface-subtle/60 transition-colors"
+            className="py-4 md:px-6 flex flex-col justify-center hover:bg-surface-subtle/60 transition-colors"
           >
             <p className="text-xs font-medium text-ink-muted">{UI_COPY.ribbon.beds[lang]}</p>
             <p className="mt-1 font-mono text-sm sm:text-base font-medium text-ink tabular-nums">
               {bedSummary.availableBeds} / {bedSummary.totalBeds}
               <span className="ml-2 text-xs font-sans font-normal text-ink-muted">
                 · {bedSummary.ventilatorsAvailable}{' '}
-                {lang === 'en' ? 'ventilators free' : 'वेंटिलेटर उपलब्ध'}
+                {tr(lang, 'ventilators free', 'वेंटिलेटर उपलब्ध', 'व्हेंटिलेटर उपलब्ध')}
               </span>
             </p>
           </a>
 
-          {/* 3. Bilingual Switch (EN / हिन्दी) */}
-          <div className="py-4 sm:px-6 flex items-center justify-between gap-3">
-            <span className="text-xs font-medium text-ink-muted">{UI_COPY.ribbon.language[lang]}</span>
-            <div
-              role="group"
-              aria-label="Select display language"
-              className="inline-flex items-center p-1 bg-surface-subtle rounded-md border border-border-hairline"
-            >
-              <button
-                type="button"
-                aria-pressed={lang === 'en'}
-                onClick={() => onLanguageChange('en')}
-                className={`px-2.5 py-1 text-xs font-medium rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  lang === 'en' ? 'bg-surface text-ink shadow-xs' : 'text-ink-muted hover:text-ink'
-                }`}
-              >
-                English
-              </button>
-              <button
-                type="button"
-                aria-pressed={lang === 'hi'}
-                onClick={() => onLanguageChange('hi')}
-                className={`px-2.5 py-1 text-xs font-medium rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  lang === 'hi' ? 'bg-surface text-ink shadow-xs' : 'text-ink-muted hover:text-ink'
-                }`}
-              >
-                हिन्दी
-              </button>
-            </div>
-          </div>
-
-          {/* 4. RPwD / GIGW Reading Accessibility */}
-          <div className="py-4 sm:pl-6 flex items-center justify-between gap-3">
+          {/* 3. RPwD / GIGW Reading Accessibility */}
+          <div className="py-4 md:pl-6 flex items-center justify-between gap-3">
             <span className="text-xs font-medium text-ink-muted">
               {UI_COPY.ribbon.accessibility[lang]}
             </span>
@@ -212,7 +179,7 @@ export function HeroAndRibbon({
                     ? 'bg-ink text-white border-ink'
                     : 'bg-surface-subtle text-ink border-border-hairline hover:bg-surface'
                 }`}
-                title={lang === 'en' ? 'High contrast mode' : 'उच्च कॉन्ट्रास्ट मोड'}
+                title={tr(lang, 'High contrast mode', 'उच्च कॉन्ट्रास्ट मोड', 'उच्च कॉन्ट्रास्ट मोड')}
               >
                 <Contrast className="w-4 h-4" aria-hidden="true" />
               </button>

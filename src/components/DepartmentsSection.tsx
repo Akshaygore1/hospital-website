@@ -2,7 +2,7 @@ import { ArrowUpRight, Stethoscope } from 'lucide-react';
 import { useState } from 'react';
 import { UI_COPY } from '../data/hospitalData';
 import type { ClinicalDepartment, Language } from '../types/hospital';
-import { formatInr } from '../utils/hospitalLogic';
+import { formatInr, tr } from '../utils/hospitalLogic';
 
 interface DepartmentsSectionProps {
   lang: Language;
@@ -79,7 +79,7 @@ export function DepartmentsSection({
 
                   <div className="pt-4 border-t border-border-hairline flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm">
                     <span className="font-mono tabular-nums text-ink">
-                      {lang === 'en' ? 'OPD Fee: ' : 'OPD शुल्क: '}
+                      {tr(lang, 'OPD Fee: ', 'OPD शुल्क: ', 'OPD शुल्क: ')}
                       {formatInr(dept.consultRangeInr[0])} – {formatInr(dept.consultRangeInr[1])}
                     </span>
                     <div className="flex items-center gap-4">
@@ -88,14 +88,14 @@ export function DepartmentsSection({
                         onClick={() => onSelectDepartmentForTariffs(dept.id)}
                         className="font-medium text-ink-muted hover:text-ink underline-offset-4 hover:underline cursor-pointer"
                       >
-                        {lang === 'en' ? 'Tariffs' : 'दरें'}
+                        {tr(lang, 'Tariffs', 'दरें', 'दरपत्रक')}
                       </button>
                       <button
                         type="button"
                         onClick={() => onSelectDepartmentForDoctors(dept.id)}
                         className="inline-flex items-center gap-1 font-medium text-forest hover:text-forest-hover cursor-pointer"
                       >
-                        {lang === 'en' ? 'View Specialists' : 'चिकित्सक देखें'}
+                        {tr(lang, 'View Specialists', 'चिकित्सक देखें', 'तज्ज्ञ पहा')}
                         <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                       </button>
                     </div>
@@ -137,14 +137,14 @@ export function DepartmentsSection({
                     onClick={() => onSelectDepartmentForTariffs(dept.id)}
                     className="font-medium text-ink-muted hover:text-ink underline-offset-4 hover:underline cursor-pointer"
                   >
-                    {lang === 'en' ? 'Tariffs' : 'दरें'}
+                    {tr(lang, 'Tariffs', 'दरें', 'दरपत्रक')}
                   </button>
                   <button
                     type="button"
                     onClick={() => onSelectDepartmentForDoctors(dept.id)}
                     className="inline-flex items-center gap-1 font-medium text-forest hover:text-forest-hover cursor-pointer"
                   >
-                    {lang === 'en' ? 'View Specialists' : 'चिकित्सक देखें'}
+                    {tr(lang, 'View Specialists', 'चिकित्सक देखें', 'तज्ज्ञ पहा')}
                     <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                   </button>
                 </div>

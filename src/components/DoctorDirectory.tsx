@@ -2,7 +2,7 @@ import { Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { CLINICAL_DEPARTMENTS, UI_COPY } from '../data/hospitalData';
 import type { Doctor, Language } from '../types/hospital';
-import { filterDoctors, formatInr } from '../utils/hospitalLogic';
+import { filterDoctors, formatInr, tr } from '../utils/hospitalLogic';
 
 interface DoctorDirectoryProps {
   lang: Language;
@@ -69,9 +69,12 @@ export function DoctorDirectory({
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder={
-                  lang === 'en' ? 'Search doctor or MMC ID' : 'नाम या MMC ID खोजें'
-                }
+                placeholder={tr(
+                  lang,
+                  'Search doctor or MMC ID',
+                  'नाम या MMC ID खोजें',
+                  'डॉक्टर नाव किंवा MMC ID शोधा'
+                )}
                 className="w-full sm:w-64 xl:w-72 pl-9 pr-3 py-2 text-sm bg-canvas border border-border-hairline rounded-md text-ink placeholder:text-ink-muted/70 focus:border-forest outline-none"
               />
             </div>
@@ -85,7 +88,7 @@ export function DoctorDirectory({
               onChange={(e) => onChangeDeptFilter(e.target.value)}
               className="py-2 px-3 text-sm bg-canvas border border-border-hairline rounded-md text-ink focus:border-forest outline-none cursor-pointer"
             >
-              <option value="all">{lang === 'en' ? 'All Departments' : 'सभी विभाग'}</option>
+              <option value="all">{tr(lang, 'All Departments', 'सभी विभाग', 'सर्व विभाग')}</option>
               {CLINICAL_DEPARTMENTS.map((dept) => (
                 <option key={dept.id} value={dept.id}>
                   {dept.name[lang]}
@@ -98,7 +101,7 @@ export function DoctorDirectory({
         {filtered.length === 0 ? (
           <div className="p-12 text-center border border-border-hairline rounded-lg bg-canvas">
             <p className="font-serif text-xl text-ink">
-              {lang === 'en' ? 'No clinicians match your filter' : 'कोई चिकित्सक नहीं मिला'}
+              {tr(lang, 'No clinicians match your filter', 'कोई चिकित्सक नहीं मिला', 'तुमच्या फिल्टरशी जुळणारे डॉक्टर नाहीत')}
             </p>
             <button
               type="button"
@@ -108,7 +111,7 @@ export function DoctorDirectory({
               }}
               className="mt-4 px-4 py-2 text-xs font-medium text-forest border border-forest rounded-md hover:bg-forest-tint transition-colors cursor-pointer"
             >
-              {lang === 'en' ? 'Show all doctors' : 'सभी चिकित्सक देखें'}
+              {tr(lang, 'Show all doctors', 'सभी चिकित्सक देखें', 'सर्व डॉक्टर पहा')}
             </button>
           </div>
         ) : (
@@ -139,7 +142,9 @@ export function DoctorDirectory({
                         className={`w-full h-full flex flex-col justify-between p-5 ${PLATE_STYLES[doc.plateTone]}`}
                       >
                         <span className="font-mono text-[11px] tracking-wide opacity-80">
-                          {doc.council === 'Maharashtra Medical Council' ? 'MMC Registered' : doc.council}
+                          {doc.council === 'Maharashtra Medical Council'
+                            ? tr(lang, 'MMC Registered', 'MMC पंजीकृत', 'MMC नोंदणीकृत')
+                            : doc.council}
                         </span>
                         <span className="font-serif text-5xl font-normal tracking-tight opacity-95">
                           {doc.initials}
@@ -166,21 +171,21 @@ export function DoctorDirectory({
                     <div className="mt-auto space-y-4">
                       <dl className="pt-3 border-t border-border-hairline space-y-1.5 text-xs">
                         <div className="flex items-center justify-between gap-2">
-                          <dt className="text-ink-muted">{lang === 'en' ? 'Reg. No.' : 'पंजीकरण'}</dt>
+                          <dt className="text-ink-muted">{tr(lang, 'Reg. No.', 'पंजीकरण', 'नोंदणी क्र.')}</dt>
                           <dd className="font-mono text-ink tabular-nums">
                             {doc.registrationNumber}
                           </dd>
                         </div>
                         <div className="flex items-center justify-between gap-2">
-                          <dt className="text-ink-muted">{lang === 'en' ? 'OPD' : 'समय'}</dt>
+                          <dt className="text-ink-muted">{tr(lang, 'OPD', 'समय', 'वेळ')}</dt>
                           <dd className="font-mono text-ink tabular-nums">{doc.opdHours}</dd>
                         </div>
                         <div className="flex items-center justify-between gap-2">
-                          <dt className="text-ink-muted">{lang === 'en' ? 'Days' : 'दिन'}</dt>
+                          <dt className="text-ink-muted">{tr(lang, 'Days', 'दिन', 'दिवस')}</dt>
                           <dd className="text-ink text-right">{doc.opdDays[lang]}</dd>
                         </div>
                         <div className="flex items-center justify-between gap-2">
-                          <dt className="text-ink-muted">{lang === 'en' ? 'Fee' : 'शुल्क'}</dt>
+                          <dt className="text-ink-muted">{tr(lang, 'Fee', 'शुल्क', 'शुल्क')}</dt>
                           <dd className="font-mono font-medium text-ink tabular-nums">
                             {formatInr(doc.consultationFeeInr)}
                           </dd>
@@ -192,7 +197,7 @@ export function DoctorDirectory({
                         onClick={() => onBookDoctor(doc.id)}
                         className="w-full py-2.5 px-3 text-xs font-medium text-forest bg-surface border border-border-hairline rounded-md hover:border-forest hover:bg-forest-tint transition-colors whitespace-nowrap cursor-pointer"
                       >
-                        {lang === 'en' ? 'Book OPD Slot' : 'OPD समय बुक करें'}
+                        {tr(lang, 'Book OPD Slot', 'OPD समय बुक करें', 'OPD वेळ बुक करा')}
                       </button>
                     </div>
                   </div>

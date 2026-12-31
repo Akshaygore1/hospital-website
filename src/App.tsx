@@ -27,6 +27,7 @@ import {
   calculateBedSummary,
   generateRefCode,
   storageAccess,
+  tr,
 } from './utils/hospitalLogic';
 
 export default function App() {
@@ -63,7 +64,7 @@ export default function App() {
   }, [highContrast]);
 
   useEffect(() => {
-    document.documentElement.lang = lang === 'hi' ? 'hi' : 'en';
+    document.documentElement.lang = lang;
   }, [lang]);
 
   useEffect(() => {
@@ -161,15 +162,14 @@ export default function App() {
   return (
     <div className="min-h-screen flex flex-col bg-canvas text-ink">
       <a href="#main-content" className="skip-link">
-        {lang === 'en' ? 'Skip to main content' : 'मुख्य सामग्री पर जाएं'}
+        {tr(lang, 'Skip to main content', 'मुख्य सामग्री पर जाएं', 'मुख्य मजकुरावर जा')}
       </a>
 
-      <Header lang={lang} onBookClick={() => handleBookClick()} />
+      <Header lang={lang} onLanguageChange={setLang} onBookClick={() => handleBookClick()} />
 
       <main id="main-content" className="flex-1">
         <HeroAndRibbon
           lang={lang}
-          onLanguageChange={setLang}
           fontScale={fontScale}
           onFontScaleChange={setFontScale}
           highContrast={highContrast}

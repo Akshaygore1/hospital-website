@@ -6,11 +6,11 @@ interface PatientRightsCharterProps {
   lang: Language;
 }
 
-const RIGHT_TABS: Array<{ id: RightsCategory; en: string; hi: string }> = [
-  { id: 'all', en: 'All 17 Rights', hi: 'सभी 17 अधिकार' },
-  { id: 'emergency', en: 'Emergency & Dignity', hi: 'आपातकाल व गरिमा' },
-  { id: 'billing', en: 'Billing & Records', hi: 'बिलिंग व रिकॉर्ड' },
-  { id: 'consent', en: 'Consent & Privacy', hi: 'सहमति व गोपनीयता' },
+const RIGHT_TABS: Array<{ id: RightsCategory; en: string; hi: string; mr: string }> = [
+  { id: 'all', en: 'All 17 Rights', hi: 'सभी 17 अधिकार', mr: 'सर्व १७ हक्क' },
+  { id: 'emergency', en: 'Emergency & Dignity', hi: 'आपातकाल व गरिमा', mr: 'आपत्कालीन व सन्मान' },
+  { id: 'billing', en: 'Billing & Records', hi: 'बिलिंग व रिकॉर्ड', mr: 'बिलिंग व कागदपत्रे' },
+  { id: 'consent', en: 'Consent & Privacy', hi: 'सहमति व गोपनीयता', mr: 'संमती व गोपनीयता' },
 ];
 
 export function PatientRightsCharter({ lang }: PatientRightsCharterProps) {

@@ -7,6 +7,7 @@ import {
   calculateEstimate,
   filterTariffItems,
   formatInr,
+  tr,
 } from '../utils/hospitalLogic';
 
 interface TariffAndEstimatorProps {
@@ -16,13 +17,13 @@ interface TariffAndEstimatorProps {
   onChangeDeptFilter: (deptId: string) => void;
 }
 
-const CATEGORY_TABS: Array<{ id: TariffCategory; en: string; hi: string }> = [
-  { id: 'all', en: 'All Services', hi: 'सभी सेवाएं' },
-  { id: 'opd', en: 'OPD', hi: 'OPD' },
-  { id: 'rooms', en: 'Rooms', hi: 'कक्ष शुल्क' },
-  { id: 'packages', en: 'Surgical Packages', hi: 'पैकेज' },
-  { id: 'diagnostics', en: 'Diagnostics', hi: 'जांच व स्कैन' },
-  { id: 'critical', en: 'Critical Care', hi: 'आईसीयू' },
+const CATEGORY_TABS: Array<{ id: TariffCategory; en: string; hi: string; mr: string }> = [
+  { id: 'all', en: 'All Services', hi: 'सभी सेवाएं', mr: 'सर्व सेवा' },
+  { id: 'opd', en: 'OPD', hi: 'OPD', mr: 'बाह्यरुग्ण (OPD)' },
+  { id: 'rooms', en: 'Rooms', hi: 'कक्ष शुल्क', mr: 'खोली शुल्क' },
+  { id: 'packages', en: 'Surgical Packages', hi: 'पैकेज', mr: 'शस्त्रक्रिया पॅकेजेस' },
+  { id: 'diagnostics', en: 'Diagnostics', hi: 'जांच व स्कैन', mr: 'तपासणी व स्कॅन' },
+  { id: 'critical', en: 'Critical Care', hi: 'आईसीयू', mr: 'अतिदक्षता (ICU)' },
 ];
 
 export function TariffAndEstimator({
@@ -94,9 +95,9 @@ export function TariffAndEstimator({
   };
 
   const pmjayLabel = (status: TariffItem['pmjayStatus']) => {
-    if (status === 'covered') return lang === 'en' ? 'PM-JAY Eligible' : 'PM-JAY पात्र';
-    if (status === 'partial') return lang === 'en' ? 'Conditional / Partial' : 'आंशिक पात्र';
-    return lang === 'en' ? 'Self / Insurance' : 'स्वयं / बीमा';
+    if (status === 'covered') return tr(lang, 'PM-JAY Eligible', 'PM-JAY पात्र', 'PM-JAY पात्र');
+    if (status === 'partial') return tr(lang, 'Conditional / Partial', 'आंशिक पात्र', 'अटींसह / आंशिक पात्र');
+    return tr(lang, 'Self / Insurance', 'स्वयं / बीमा', 'स्वखर्च / विमा');
   };
 
   return (
@@ -113,7 +114,7 @@ export function TariffAndEstimator({
             <p className="mt-3 text-sm sm:text-base text-ink-muted leading-relaxed">
               {UI_COPY.sections.tariffSub[lang]}{' '}
               <span className="text-xs font-mono text-ink">
-                ({lang === 'en' ? 'Effective' : 'लागू'}: {HOSPITAL_META.tariffEffectiveFrom})
+                ({tr(lang, 'Effective', 'लागू', 'लागू दिनांक')}: {HOSPITAL_META.tariffEffectiveFrom})
               </span>
             </p>
           </div>
@@ -125,7 +126,7 @@ export function TariffAndEstimator({
               className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium text-ink bg-surface border border-border-hairline rounded-md hover:bg-surface-subtle transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Download className="w-4 h-4" aria-hidden="true" />
-              {lang === 'en' ? 'Export CSV' : 'CSV डाउनलोड'}
+              {tr(lang, 'Export CSV', 'CSV डाउनलोड', 'CSV डाउनलोड करा')}
             </button>
             <button
               type="button"
@@ -133,7 +134,7 @@ export function TariffAndEstimator({
               className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium text-ink bg-surface border border-border-hairline rounded-md hover:bg-surface-subtle transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Printer className="w-4 h-4" aria-hidden="true" />
-              {lang === 'en' ? 'Print Rate Card' : 'प्रिंट करें'}
+              {tr(lang, 'Print Rate Card', 'प्रिंट करें', 'दरपत्रक प्रिंट करा')}
             </button>
           </div>
         </div>
@@ -177,11 +178,12 @@ export function TariffAndEstimator({
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder={
-                  lang === 'en'
-                    ? 'Search procedure or code'
-                    : 'सेवा या कोड खोजें'
-                }
+                placeholder={tr(
+                  lang,
+                  'Search procedure or code',
+                  'सेवा या कोड खोजें',
+                  'उपचार किंवा कोड शोधा'
+                )}
                 className="w-full sm:w-64 xl:w-72 pl-9 pr-3 py-2 text-sm bg-surface border border-border-hairline rounded-md text-ink placeholder:text-ink-muted/70 focus:border-forest outline-none"
               />
             </div>
@@ -195,7 +197,7 @@ export function TariffAndEstimator({
               onChange={(e) => onChangeDeptFilter(e.target.value)}
               className="py-2 px-3 text-sm bg-surface border border-border-hairline rounded-md text-ink focus:border-forest outline-none cursor-pointer"
             >
-              <option value="all">{lang === 'en' ? 'All Departments' : 'सभी विभाग'}</option>
+              <option value="all">{tr(lang, 'All Departments', 'सभी विभाग', 'सर्व विभाग')}</option>
               {CLINICAL_DEPARTMENTS.map((dept) => (
                 <option key={dept.id} value={dept.id}>
                   {dept.name[lang]}
@@ -211,12 +213,15 @@ export function TariffAndEstimator({
             {filteredTariffs.length === 0 ? (
               <div className="p-12 text-center">
                 <p className="font-serif text-xl text-ink">
-                  {lang === 'en' ? 'No matching tariff entries found' : 'कोई मेल खाती दर नहीं मिली'}
+                  {tr(lang, 'No matching tariff entries found', 'कोई मेल खाती दर नहीं मिली', 'जुळणारा दर आढळला नाही')}
                 </p>
                 <p className="mt-2 text-sm text-ink-muted">
-                  {lang === 'en'
-                    ? 'Try clearing your search term or selecting a different category.'
-                    : 'कृपया अन्य श्रेणी चुनें या खोज शब्द साफ़ करें।'}
+                  {tr(
+                    lang,
+                    'Try clearing your search term or selecting a different category.',
+                    'कृपया अन्य श्रेणी चुनें या खोज शब्द साफ़ करें।',
+                    'कृपया वेगळी श्रेणी निवडा किंवा शोध शब्द काढा.'
+                  )}
                 </p>
                 <button
                   type="button"
@@ -227,7 +232,7 @@ export function TariffAndEstimator({
                   }}
                   className="mt-4 px-4 py-2 text-xs font-medium text-forest border border-forest rounded-md hover:bg-forest-tint transition-colors cursor-pointer"
                 >
-                  {lang === 'en' ? 'Reset filters' : 'फ़िल्टर रीसेट करें'}
+                  {tr(lang, 'Reset filters', 'फ़िल्टर रीसेट करें', 'फिल्टर रीसेट करा')}
                 </button>
               </div>
             ) : (
@@ -235,12 +240,12 @@ export function TariffAndEstimator({
                 <table className="w-full text-left border-collapse min-w-[640px]">
                   <thead>
                     <tr className="border-b border-border-hairline bg-surface-subtle/60 text-xs font-medium text-ink-muted">
-                      <th className="py-3.5 px-4">{lang === 'en' ? 'Code & Service' : 'कोड व सेवा'}</th>
-                      <th className="py-3.5 px-3 text-right">{lang === 'en' ? 'General' : 'सामान्य'}</th>
-                      <th className="py-3.5 px-3 text-right">{lang === 'en' ? 'Semi-Pvt' : 'अर्ध-निजी'}</th>
-                      <th className="py-3.5 px-3 text-right">{lang === 'en' ? 'Private' : 'निजी'}</th>
+                      <th className="py-3.5 px-4">{tr(lang, 'Code & Service', 'कोड व सेवा', 'कोड व सेवा')}</th>
+                      <th className="py-3.5 px-3 text-right">{tr(lang, 'General', 'सामान्य', 'सामान्य')}</th>
+                      <th className="py-3.5 px-3 text-right">{tr(lang, 'Semi-Pvt', 'अर्ध-निजी', 'अर्ध-खाजगी')}</th>
+                      <th className="py-3.5 px-3 text-right">{tr(lang, 'Private', 'निजी', 'खाजगी')}</th>
                       <th className="py-3.5 px-4 text-right no-print">
-                        {lang === 'en' ? 'Estimate' : 'अनुमान'}
+                        {tr(lang, 'Estimate', 'अनुमान', 'अंदाज')}
                       </th>
                     </tr>
                   </thead>
@@ -261,7 +266,7 @@ export function TariffAndEstimator({
                             </div>
                             <div className="mt-0.5 font-medium text-ink">{item.name[lang]}</div>
                             <div className="mt-0.5 text-xs text-ink-muted">
-                              {lang === 'en' ? item.name.hi : item.name.en} — {item.inclusions[lang]}
+                              {lang === 'en' ? item.name.mr : item.name.en} — {item.inclusions[lang]}
                             </div>
                           </td>
                           <td className="py-3.5 px-3 text-right font-mono tabular-nums text-ink whitespace-nowrap">
@@ -286,10 +291,8 @@ export function TariffAndEstimator({
                             >
                               <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                               {inEstimate
-                                ? `${lang === 'en' ? 'Added' : 'जोड़ा'} (${inEstimate.quantity})`
-                                : lang === 'en'
-                                  ? 'Add'
-                                  : 'जोड़ें'}
+                                ? `${tr(lang, 'Added', 'जोड़ा', 'जोडले')} (${inEstimate.quantity})`
+                                : tr(lang, 'Add', 'जोड़ें', 'जोडा')}
                             </button>
                           </td>
                         </tr>
@@ -307,12 +310,15 @@ export function TariffAndEstimator({
             className="lg:col-span-4 bg-surface border border-border-hairline rounded-lg p-6 lg:sticky lg:top-24"
           >
             <h3 className="font-serif text-xl font-normal text-ink">
-              {lang === 'en' ? 'Itemised Cost Estimate' : 'मदवार अनुमानित बिल'}
+              {tr(lang, 'Itemised Cost Estimate', 'मदवार अनुमानित बिल', 'तपशीलवार अंदाजित खर्च')}
             </h3>
             <p className="mt-1 text-xs text-ink-muted leading-relaxed">
-              {lang === 'en'
-                ? 'Select room tier to preview transparent indicative charges before admission.'
-                : 'भर्ती से पूर्व अनुमानित शुल्क देखने के लिए कक्ष श्रेणी चुनें।'}
+              {tr(
+                lang,
+                'Select room tier to preview transparent indicative charges before admission.',
+                'भर्ती से पूर्व अनुमानित शुल्क देखने के लिए कक्ष श्रेणी चुनें।',
+                'प्रवेशापूर्वी पारदर्शक अंदाजित शुल्क पाहण्यासाठी खोली श्रेणी निवडा.'
+              )}
             </p>
 
             {/* Tier switcher */}
@@ -323,9 +329,9 @@ export function TariffAndEstimator({
             >
               {(
                 [
-                  { id: 'general', en: 'General', hi: 'सामान्य' },
-                  { id: 'semiPrivate', en: 'Semi-Pvt', hi: 'अर्ध-निजी' },
-                  { id: 'private', en: 'Private', hi: 'निजी' },
+                  { id: 'general', en: 'General', hi: 'सामान्य', mr: 'सामान्य' },
+                  { id: 'semiPrivate', en: 'Semi-Pvt', hi: 'अर्ध-निजी', mr: 'अर्ध-खाजगी' },
+                  { id: 'private', en: 'Private', hi: 'निजी', mr: 'खाजगी' },
                 ] as const
               ).map((tier) => (
                 <button
@@ -348,9 +354,12 @@ export function TariffAndEstimator({
             <div className="mt-5 divide-y divide-border-hairline border-t border-b border-border-hairline min-h-[120px]">
               {estimate.items.length === 0 ? (
                 <p className="py-8 text-sm text-center text-ink-muted">
-                  {lang === 'en'
-                    ? 'Add any service from the rate card to estimate your bill.'
-                    : 'अनुमान देखने के लिए दर सूची से कोई सेवा जोड़ें।'}
+                  {tr(
+                    lang,
+                    'Add any service from the rate card to estimate your bill.',
+                    'अनुमान देखने के लिए दर सूची से कोई सेवा जोड़ें।',
+                    'बिलाचा अंदाज पाहण्यासाठी दरपत्रकातून कोणतीही सेवा जोडा.'
+                  )}
                 </p>
               ) : (
                 estimate.items.map(({ tariff, quantity, unitPriceInr, lineTotalInr }) => (
@@ -408,7 +417,7 @@ export function TariffAndEstimator({
 
             <div className="mt-4 flex items-baseline justify-between">
               <span className="text-sm font-medium text-ink-muted">
-                {lang === 'en' ? 'Indicative Total' : 'अनुमानित कुल योग'}
+                {tr(lang, 'Indicative Total', 'अनुमानित कुल योग', 'अंदाजित एकूण रक्कम')}
               </span>
               <span
                 data-testid="estimate-total"
@@ -420,16 +429,22 @@ export function TariffAndEstimator({
 
             {estimate.hasPmjayCovered && (
               <p className="mt-3 text-xs text-forest leading-relaxed">
-                {lang === 'en'
-                  ? 'One or more selected services are eligible under Ayushman Bharat PM-JAY / MJPJAY subject to verification at the Arogya Mitra desk.'
-                  : 'चयनित सेवाओं में से कुछ आयुष्मान भारत PM-JAY / MJPJAY के अंतर्गत पात्र हैं (सत्यापन अधीन)।'}
+                {tr(
+                  lang,
+                  'One or more selected services are eligible under Ayushman Bharat PM-JAY / MJPJAY subject to verification at the Arogya Mitra desk.',
+                  'चयनित सेवाओं में से कुछ आयुष्मान भारत PM-JAY / MJPJAY के अंतर्गत पात्र हैं (सत्यापन अधीन)।',
+                  'निवडलेल्या काही सेवा आयुष्मान भारत PM-JAY / MJPJAY अंतर्गत पात्र आहेत (आरोग्य मित्र डेस्कवरील पडताळणीच्या अधीन).'
+                )}
               </p>
             )}
 
             <p className="mt-4 pt-4 border-t border-border-hairline text-xs text-ink-muted leading-relaxed">
-              {lang === 'en'
-                ? 'Statutory notice: Final bills are itemised at discharge. Actual charges may vary with clinical complexity, ICU duration, medicines, or additional investigations.'
-                : 'वैधानिक सूचना: अंतिम बिल डिस्चार्ज पर मदवार दिया जाता है। वास्तविक राशि चिकित्सकीय जटिलता व दवाओं के अनुसार भिन्न हो सकती है।'}
+              {tr(
+                lang,
+                'Statutory notice: Final bills are itemised at discharge. Actual charges may vary with clinical complexity, ICU duration, medicines, or additional investigations.',
+                'वैधानिक सूचना: अंतिम बिल डिस्चार्ज पर मदवार दिया जाता है। वास्तविक राशि चिकित्सकीय जटिलता व दवाओं के अनुसार भिन्न हो सकती है।',
+                'वैधानिक सूचना: अंतिम बिल डिस्चार्जच्या वेळी तपशीलवार दिले जाते. वैद्यकीय गुंतागुंत, ICU कालावधी, औषधे किंवा अतिरिक्त तपासण्यांनुसार प्रत्यक्ष खर्च बदलू शकतो.'
+              )}
             </p>
           </aside>
         </div>

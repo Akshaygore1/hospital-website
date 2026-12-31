@@ -1,6 +1,6 @@
 import { HOSPITAL_META, UI_COPY } from '../data/hospitalData';
 import type { BedWard, Language } from '../types/hospital';
-import { formatInr, type BedSummary } from '../utils/hospitalLogic';
+import { formatInr, tr, type BedSummary } from '../utils/hospitalLogic';
 
 interface BedLedgerProps {
   lang: Language;
@@ -30,19 +30,19 @@ export function BedLedger({ lang, wards, summary }: BedLedgerProps) {
 
           <div className="grid grid-cols-3 gap-6 sm:gap-10 pt-4 lg:pt-0 border-t lg:border-t-0 border-border-hairline">
             <div>
-              <p className="text-xs text-ink-muted">{lang === 'en' ? 'Total Capacity' : 'कुल क्षमता'}</p>
+              <p className="text-xs text-ink-muted">{tr(lang, 'Total Capacity', 'कुल क्षमता', 'एकूण क्षमता')}</p>
               <p className="mt-1 font-mono text-2xl font-medium text-ink tabular-nums">
                 {summary.totalBeds}
               </p>
             </div>
             <div>
-              <p className="text-xs text-ink-muted">{lang === 'en' ? 'Available Now' : 'वर्तमान उपलब्ध'}</p>
+              <p className="text-xs text-ink-muted">{tr(lang, 'Available Now', 'वर्तमान उपलब्ध', 'सध्या उपलब्ध')}</p>
               <p className="mt-1 font-mono text-2xl font-medium text-forest tabular-nums">
                 {summary.availableBeds}
               </p>
             </div>
             <div>
-              <p className="text-xs text-ink-muted">{lang === 'en' ? 'Occupancy' : 'ऑक्युपेंसी'}</p>
+              <p className="text-xs text-ink-muted">{tr(lang, 'Occupancy', 'ऑक्युपेंसी', 'व्याप्तता')}</p>
               <p className="mt-1 font-mono text-2xl font-medium text-ink tabular-nums">
                 {summary.occupancyPct}%
               </p>
@@ -55,12 +55,12 @@ export function BedLedger({ lang, wards, summary }: BedLedgerProps) {
             <table className="w-full text-left border-collapse min-w-[680px]">
               <thead>
                 <tr className="border-b border-border-hairline bg-surface-subtle/60 text-xs font-medium text-ink-muted">
-                  <th className="py-3.5 px-5">{lang === 'en' ? 'Ward / Room Category' : 'वार्ड / कक्ष श्रेणी'}</th>
-                  <th className="py-3.5 px-4 text-right">{lang === 'en' ? 'Total' : 'कुल'}</th>
-                  <th className="py-3.5 px-4 text-right">{lang === 'en' ? 'Occupied' : 'भरे हुए'}</th>
-                  <th className="py-3.5 px-4 text-right">{lang === 'en' ? 'Available' : 'उपलब्ध'}</th>
-                  <th className="py-3.5 px-4 w-44">{lang === 'en' ? 'Utilisation' : 'उपयोग'}</th>
-                  <th className="py-3.5 px-5 text-right">{lang === 'en' ? 'Daily Tariff' : 'दैनिक शुल्क'}</th>
+                  <th className="py-3.5 px-5">{tr(lang, 'Ward / Room Category', 'वार्ड / कक्ष श्रेणी', 'वॉर्ड / खोली प्रकार')}</th>
+                  <th className="py-3.5 px-4 text-right">{tr(lang, 'Total', 'कुल', 'एकूण')}</th>
+                  <th className="py-3.5 px-4 text-right">{tr(lang, 'Occupied', 'भरे हुए', 'व्याप्त')}</th>
+                  <th className="py-3.5 px-4 text-right">{tr(lang, 'Available', 'उपलब्ध', 'उपलब्ध')}</th>
+                  <th className="py-3.5 px-4 w-44">{tr(lang, 'Utilisation', 'उपयोग', 'वापर')}</th>
+                  <th className="py-3.5 px-5 text-right">{tr(lang, 'Daily Tariff', 'दैनिक शुल्क', 'दैनिक दर')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border-hairline text-sm">
@@ -76,7 +76,7 @@ export function BedLedger({ lang, wards, summary }: BedLedgerProps) {
                           {ward.ventilatorsAvailable !== undefined && (
                             <span className="ml-1.5 font-mono text-ink">
                               · {ward.ventilatorsAvailable}{' '}
-                              {lang === 'en' ? 'vent. free' : 'वेंटि. उपलब्ध'}
+                              {tr(lang, 'vent. free', 'वेंटि. उपलब्ध', 'व्हेंटि. उपलब्ध')}
                             </span>
                           )}
                         </div>
@@ -106,7 +106,7 @@ export function BedLedger({ lang, wards, summary }: BedLedgerProps) {
                       <td className="py-4 px-5 text-right font-mono tabular-nums font-medium text-ink">
                         {formatInr(ward.dailyTariffInr)}
                         <span className="block text-[11px] font-sans font-normal text-ink-muted">
-                          {lang === 'en' ? 'per day' : 'प्रति दिन'}
+                          {tr(lang, 'per day', 'प्रति दिन', 'प्रति दिवस')}
                         </span>
                       </td>
                     </tr>

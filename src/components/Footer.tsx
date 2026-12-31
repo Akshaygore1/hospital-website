@@ -1,5 +1,6 @@
 import { HOSPITAL_META } from '../data/hospitalData';
 import type { ComplianceTab, Language } from '../types/hospital';
+import { tr } from '../utils/hospitalLogic';
 
 interface FooterProps {
   lang: Language;
@@ -26,15 +27,15 @@ export function Footer({ lang, onNavigateCompliance }: FooterProps) {
 
           <div className="md:col-span-3 space-y-2.5 text-sm">
             <p className="text-xs font-medium text-ink">
-              {lang === 'en' ? 'Emergency & Contacts' : 'आपातकाल व संपर्क'}
+              {tr(lang, 'Emergency & Contacts', 'आपातकाल व संपर्क', 'आपत्कालीन व संपर्क')}
             </p>
             <p className="font-mono text-xs text-emergency">{HOSPITAL_META.emergencyPhone}</p>
             <p className="font-mono text-xs text-ink-muted">
-              {lang === 'en' ? 'Ambulance: ' : 'एम्बुलेंस: '}
+              {tr(lang, 'Ambulance: ', 'एम्बुलेंस: ', 'रुग्णवाहिका: ')}
               {HOSPITAL_META.ambulancePhone}
             </p>
             <p className="font-mono text-xs text-ink-muted">
-              {lang === 'en' ? 'OPD Desk: ' : 'OPD डेस्क: '}
+              {tr(lang, 'OPD Desk: ', 'OPD डेस्क: ', 'OPD कक्ष: ')}
               {HOSPITAL_META.opdDeskPhone}
             </p>
             <p className="text-xs text-ink-muted">{HOSPITAL_META.email}</p>
@@ -42,17 +43,17 @@ export function Footer({ lang, onNavigateCompliance }: FooterProps) {
 
           <div className="md:col-span-4 space-y-2.5 text-sm">
             <p className="text-xs font-medium text-ink">
-              {lang === 'en' ? 'Mandatory Disclosures' : 'वैधानिक प्रकटीकरण'}
+              {tr(lang, 'Mandatory Disclosures', 'वैधानिक प्रकटीकरण', 'वैधानिक प्रगटीकरण')}
             </p>
             <ul className="grid grid-cols-2 gap-2 text-xs text-ink-muted">
               <li>
                 <a href="#tariffs" className="hover:text-ink underline-offset-4 hover:underline">
-                  {lang === 'en' ? 'Statutory Rate Card' : 'वैधानिक दर सूची'}
+                  {tr(lang, 'Statutory Rate Card', 'वैधानिक दर सूची', 'वैधानिक दरपत्रक')}
                 </a>
               </li>
               <li>
                 <a href="#patient-rights" className="hover:text-ink underline-offset-4 hover:underline">
-                  {lang === 'en' ? 'Patient Rights Charter' : 'रोगी अधिकार चार्टर'}
+                  {tr(lang, 'Patient Rights Charter', 'रोगी अधिकार चार्टर', 'रुग्ण हक्क सनद')}
                 </a>
               </li>
               <li>
@@ -61,7 +62,7 @@ export function Footer({ lang, onNavigateCompliance }: FooterProps) {
                   onClick={() => onNavigateCompliance('licenses')}
                   className="hover:text-ink underline-offset-4 hover:underline cursor-pointer"
                 >
-                  {lang === 'en' ? 'PCPNDT & Licenses' : 'PCPNDT व लाइसेंस'}
+                  {tr(lang, 'PCPNDT & Licenses', 'PCPNDT व लाइसेंस', 'PCPNDT व परवाने')}
                 </button>
               </li>
               <li>
@@ -70,7 +71,7 @@ export function Footer({ lang, onNavigateCompliance }: FooterProps) {
                   onClick={() => onNavigateCompliance('bmw')}
                   className="hover:text-ink underline-offset-4 hover:underline cursor-pointer"
                 >
-                  {lang === 'en' ? 'BMW Waste Log' : 'अपशिष्ट लॉग'}
+                  {tr(lang, 'BMW Waste Log', 'अपशिष्ट लॉग', 'कचरा व्यवस्थापन लॉग')}
                 </button>
               </li>
               <li>
@@ -79,7 +80,7 @@ export function Footer({ lang, onNavigateCompliance }: FooterProps) {
                   onClick={() => onNavigateCompliance('dpdp')}
                   className="hover:text-ink underline-offset-4 hover:underline cursor-pointer"
                 >
-                  {lang === 'en' ? 'DPDP Privacy Notice' : 'DPDP गोपनीयता'}
+                  {tr(lang, 'DPDP Privacy Notice', 'DPDP गोपनीयता', 'DPDP गोपनीयता सूचना')}
                 </button>
               </li>
               <li>
@@ -88,7 +89,7 @@ export function Footer({ lang, onNavigateCompliance }: FooterProps) {
                   onClick={() => onNavigateCompliance('grievance')}
                   className="hover:text-ink underline-offset-4 hover:underline cursor-pointer"
                 >
-                  {lang === 'en' ? 'Grievance Officer' : 'शिकायत अधिकारी'}
+                  {tr(lang, 'Grievance Officer', 'शिकायत अधिकारी', 'तक्रार निवारण अधिकारी')}
                 </button>
               </li>
             </ul>
@@ -98,12 +99,15 @@ export function Footer({ lang, onNavigateCompliance }: FooterProps) {
         <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-ink-muted">
           <p>
             © 2026 {HOSPITAL_META.name.en}.{' '}
-            {lang === 'en'
-              ? 'Demo institutional website modelled on Indian statutory norms.'
-              : 'भारतीय वैधानिक मानकों पर आधारित मॉडल अस्पताल वेबसाइट।'}
+            {tr(
+              lang,
+              'Demo institutional website modelled on Indian statutory norms.',
+              'भारतीय वैधानिक मानकों पर आधारित मॉडल अस्पताल वेबसाइट।',
+              'भारतीय वैधानिक मानकांवर आधारित नमुना रुग्णालय वेबसाइट.'
+            )}
           </p>
           <p className="font-mono tabular-nums">
-            {lang === 'en' ? 'Last compliance review: ' : 'अंतिम समीक्षा: '}
+            {tr(lang, 'Last compliance review: ', 'अंतिम समीक्षा: ', 'अंतिम पडताळणी: ')}
             {HOSPITAL_META.complianceReviewedAt}
           </p>
         </div>

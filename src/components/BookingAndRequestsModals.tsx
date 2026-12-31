@@ -7,7 +7,7 @@ import type {
   GrievanceRecord,
   Language,
 } from '../types/hospital';
-import { formatInr, validateAppointmentInput } from '../utils/hospitalLogic';
+import { formatInr, tr, validateAppointmentInput } from '../utils/hospitalLogic';
 
 const TIME_SLOTS = ['09:30 AM', '10:30 AM', '11:45 AM', '02:30 PM', '04:00 PM'];
 
@@ -115,10 +115,10 @@ export function BookingModal({
         <div className="flex items-start justify-between gap-4 pb-4 border-b border-border-hairline">
           <div>
             <p className="text-xs font-medium text-forest">
-              {lang === 'en' ? 'DPDP Act 2023 Compliant Form' : 'DPDP अधिनियम 2023 अनुपालित फॉर्म'}
+              {tr(lang, 'DPDP Act 2023 Compliant Form', 'DPDP अधिनियम 2023 अनुपालित फॉर्म', 'DPDP अधिनियम २०२३ अनुरूप अर्ज')}
             </p>
             <h2 id="booking-modal-title" className="mt-1 font-serif text-2xl font-normal text-ink">
-              {lang === 'en' ? 'Book OPD Consultation' : 'OPD परामर्श बुक करें'}
+              {tr(lang, 'Book OPD Consultation', 'OPD परामर्श बुक करें', 'OPD सल्ला बुक करा')}
             </h2>
           </div>
           <button
@@ -136,14 +136,14 @@ export function BookingModal({
             <div className="p-4 rounded-md bg-forest-tint border border-forest/30 space-y-1.5">
               <p className="font-medium text-forest flex items-center gap-2 text-sm">
                 <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
-                {lang === 'en' ? 'Appointment Confirmed' : 'परामर्श निश्चित हो गया'}
+                {tr(lang, 'Appointment Confirmed', 'परामर्श निश्चित हो गया', 'अपॉइंटमेंट निश्चित झाले')}
               </p>
               <p className="font-mono text-base font-medium text-ink">{confirmed.referenceNo}</p>
               <p className="text-xs text-ink-muted">
                 {confirmed.doctorName} · {confirmed.preferredDate} · {confirmed.timeSlot}
               </p>
               <p className="text-xs font-mono text-ink">
-                {lang === 'en' ? 'Standard fee payable at desk: ' : 'डेस्क पर देय शुल्क: '}
+                {tr(lang, 'Standard fee payable at desk: ', 'डेस्क पर देय शुल्क: ', 'डेस्कवर देय मानक शुल्क: ')}
                 {formatInr(confirmed.feeInr)}
               </p>
             </div>
@@ -156,14 +156,14 @@ export function BookingModal({
                 }}
                 className="px-4 py-2.5 text-sm font-medium text-white bg-forest rounded-md hover:bg-forest-hover cursor-pointer"
               >
-                {lang === 'en' ? 'View Saved Requests' : 'सहेजे गए अनुरोध देखें'}
+                {tr(lang, 'View Saved Requests', 'सहेजे गए अनुरोध देखें', 'जतन केलेल्या विनंत्या पहा')}
               </button>
               <button
                 type="button"
                 onClick={onClose}
                 className="px-4 py-2.5 text-sm font-medium text-ink border border-border-hairline rounded-md hover:bg-surface-subtle cursor-pointer"
               >
-                {lang === 'en' ? 'Done' : 'बंद करें'}
+                {tr(lang, 'Done', 'बंद करें', 'पूर्ण झाले')}
               </button>
             </div>
           </div>
@@ -171,7 +171,7 @@ export function BookingModal({
           <form onSubmit={handleSubmit} className="mt-5 space-y-4" noValidate>
             <div>
               <label htmlFor="book-doctor" className="block text-xs font-medium text-ink mb-1">
-                {lang === 'en' ? 'Select Physician' : 'चिकित्सक चुनें'}
+                {tr(lang, 'Select Physician', 'चिकित्सक चुनें', 'डॉक्टर निवडा')}
               </label>
               <select
                 id="book-doctor"
@@ -190,14 +190,14 @@ export function BookingModal({
                 <span className="font-mono text-ink">
                   {formatInr(selectedDoctor.consultationFeeInr)}
                 </span>{' '}
-                ({lang === 'en' ? 'Follow-up' : 'फॉलो-अप'}:{' '}
+                ({tr(lang, 'Follow-up', 'फॉलो-अप', 'फॉलो-अप')}:{' '}
                 {formatInr(selectedDoctor.followUpFeeInr)})
               </p>
             </div>
 
             <div>
               <label htmlFor="book-name" className="block text-xs font-medium text-ink mb-1">
-                {lang === 'en' ? 'Patient Full Name *' : 'रोगी का पूरा नाम *'}
+                {tr(lang, 'Patient Full Name *', 'रोगी का पूरा नाम *', 'रुग्णाचे पूर्ण नाव *')}
               </label>
               <input
                 id="book-name"
@@ -214,7 +214,7 @@ export function BookingModal({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label htmlFor="book-mobile" className="block text-xs font-medium text-ink mb-1">
-                  {lang === 'en' ? 'Mobile Number (+91) *' : 'मोबाइल नंबर (+91) *'}
+                  {tr(lang, 'Mobile Number (+91) *', 'मोबाइल नंबर (+91) *', 'मोबाइल नंबर (+91) *')}
                 </label>
                 <input
                   id="book-mobile"
@@ -228,7 +228,7 @@ export function BookingModal({
               </div>
               <div>
                 <label htmlFor="book-email" className="block text-xs font-medium text-ink mb-1">
-                  {lang === 'en' ? 'Email (Optional)' : 'ईमेल (वैकल्पिक)'}
+                  {tr(lang, 'Email (Optional)', 'ईमेल (वैकल्पिक)', 'ईमेल (ऐच्छिक)')}
                 </label>
                 <input
                   id="book-email"
@@ -244,7 +244,7 @@ export function BookingModal({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label htmlFor="book-date" className="block text-xs font-medium text-ink mb-1">
-                  {lang === 'en' ? 'Preferred Date *' : 'पसंदीदा तिथि *'}
+                  {tr(lang, 'Preferred Date *', 'पसंदीदा तिथि *', 'पसंतीची तारीख *')}
                 </label>
                 <input
                   id="book-date"
@@ -259,7 +259,7 @@ export function BookingModal({
               </div>
               <div>
                 <label htmlFor="book-slot" className="block text-xs font-medium text-ink mb-1">
-                  {lang === 'en' ? 'Time Slot *' : 'समय स्लॉट *'}
+                  {tr(lang, 'Time Slot *', 'समय स्लॉट *', 'वेळ स्लॉट *')}
                 </label>
                 <select
                   id="book-slot"
@@ -286,9 +286,12 @@ export function BookingModal({
                   className="mt-0.5 w-4 h-4 accent-forest shrink-0"
                 />
                 <span>
-                  {lang === 'en'
-                    ? 'Required: I give explicit consent to process my contact details solely to schedule this OPD appointment. '
-                    : 'आवश्यक: मैं इस OPD अपॉइंटमेंट को निर्धारित करने के लिए अपने संपर्क विवरण के उपयोग की स्पष्ट सहमति देता/देती हूँ। '}
+                  {tr(
+                    lang,
+                    'Required: I give explicit consent to process my contact details solely to schedule this OPD appointment. ',
+                    'आवश्यक: मैं इस OPD अपॉइंटमेंट को निर्धारित करने के लिए अपने संपर्क विवरण के उपयोग की स्पष्ट सहमति देता/देती हूँ। ',
+                    'आवश्यक: ही OPD अपॉइंटमेंट निश्चित करण्यासाठीच माझ्या संपर्क तपशिलाचा वापर करण्यास मी स्पष्ट संमती देतो/देते. '
+                  )}
                   <button
                     type="button"
                     onClick={() => {
@@ -297,7 +300,7 @@ export function BookingModal({
                     }}
                     className="text-forest underline cursor-pointer"
                   >
-                    {lang === 'en' ? 'Read Privacy Notice' : 'गोपनीयता सूचना पढ़ें'}
+                    {tr(lang, 'Read Privacy Notice', 'गोपनीयता सूचना पढ़ें', 'गोपनीयता सूचना वाचा')}
                   </button>
                 </span>
               </label>
@@ -313,9 +316,12 @@ export function BookingModal({
                   className="mt-0.5 w-4 h-4 accent-forest shrink-0"
                 />
                 <span>
-                  {lang === 'en'
-                    ? 'Optional: Send me appointment reminder messages and lab report readiness alerts (you may withdraw this anytime).'
-                    : 'वैकल्पिक: मुझे अपॉइंटमेंट रिमाइंडर व जांच रिपोर्ट सूचनाएं भेजें (कभी भी वापस लिया जा सकता है)।'}
+                  {tr(
+                    lang,
+                    'Optional: Send me appointment reminder messages and lab report readiness alerts (you may withdraw this anytime).' ,
+                    'वैकल्पिक: मुझे अपॉइंटमेंट रिमाइंडर व जांच रिपोर्ट सूचनाएं भेजें (कभी भी वापस लिया जा सकता है)।',
+                    'ऐच्छिक: मला अपॉइंटमेंट स्मरणपत्रे व तपासणी अहवाल सूचना पाठवा (ही संमती कधीही मागे घेता येईल).'
+                  )}
                 </span>
               </label>
             </div>
@@ -326,13 +332,13 @@ export function BookingModal({
                 onClick={onClose}
                 className="px-4 py-2.5 text-sm font-medium text-ink border border-border-hairline rounded-md hover:bg-surface-subtle cursor-pointer"
               >
-                {lang === 'en' ? 'Cancel' : 'रद्द करें'}
+                {tr(lang, 'Cancel', 'रद्द करें', 'रद्द करा')}
               </button>
               <button
                 type="submit"
                 className="px-5 py-2.5 text-sm font-medium text-white bg-forest rounded-md hover:bg-forest-hover transition-colors cursor-pointer"
               >
-                {lang === 'en' ? 'Confirm OPD Booking' : 'बुकिंग पुष्टि करें'}
+                {tr(lang, 'Confirm OPD Booking', 'बुकिंग पुष्टि करें', 'बुकिंग निश्चित करा')}
               </button>
             </div>
           </form>
@@ -382,12 +388,15 @@ export function RequestsDrawer({
         <div className="flex items-start justify-between gap-4 pb-4 border-b border-border-hairline">
           <div>
             <h2 id="requests-drawer-title" className="font-serif text-2xl font-normal text-ink">
-              {lang === 'en' ? 'Saved Requests & Consents' : 'सहेजे गए अनुरोध व सहमतियाँ'}
+              {tr(lang, 'Saved Requests & Consents', 'सहेजे गए अनुरोध व सहमतियाँ', 'जतन केलेल्या विनंत्या व संमती')}
             </h2>
             <p className="text-xs text-ink-muted mt-1">
-              {lang === 'en'
-                ? 'Stored locally in your browser. Manage appointments or withdraw DPDP consents anytime.'
-                : 'आपके ब्राउज़र में सहेजा गया। कभी भी रद्द करें या सहमति वापस लें।'}
+              {tr(
+                lang,
+                'Stored locally in your browser. Manage appointments or withdraw DPDP consents anytime.',
+                'आपके ब्राउज़र में सहेजा गया। कभी भी रद्द करें या सहमति वापस लें।',
+                'तुमच्या ब्राउझरमध्ये स्थानिक पातळीवर जतन. कधीही भेटी व्यवस्थापित करा किंवा DPDP संमती मागे घ्या.'
+              )}
             </p>
           </div>
           <button
@@ -402,16 +411,19 @@ export function RequestsDrawer({
 
         {totalCount === 0 ? (
           <p className="py-12 text-center text-sm text-ink-muted">
-            {lang === 'en'
-              ? 'No OPD bookings, grievances, or DPDP requests have been submitted yet.'
-              : 'अभी तक कोई OPD बुकिंग, शिकायत या DPDP अनुरोध दर्ज नहीं हुआ है।'}
+            {tr(
+              lang,
+              'No OPD bookings, grievances, or DPDP requests have been submitted yet.',
+              'अभी तक कोई OPD बुकिंग, शिकायत या DPDP अनुरोध दर्ज नहीं हुआ है।',
+              'अजून कोणतीही OPD बुकिंग, तक्रार किंवा DPDP विनंती नोंदवलेली नाही.'
+            )}
           </p>
         ) : (
           <div className="space-y-8">
             {appointments.length > 0 && (
               <div className="space-y-3">
                 <h3 className="text-xs font-medium text-ink-muted">
-                  {lang === 'en' ? 'OPD Appointments' : 'OPD अपॉइंटमेंट'} ({appointments.length})
+                  {tr(lang, 'OPD Appointments', 'OPD अपॉइंटमेंट', 'OPD अपॉइंटमेंट्स')} ({appointments.length})
                 </h3>
                 <div className="divide-y divide-border-hairline border-t border-b border-border-hairline">
                   {appointments.map((apt) => (
@@ -428,10 +440,10 @@ export function RequestsDrawer({
                         {formatInr(apt.feeInr)}
                       </p>
                       <p className="text-ink-muted">
-                        {lang === 'en' ? 'Reminders consent:' : 'रिमाइंडर सहमति:'}{' '}
+                        {tr(lang, 'Reminders consent:', 'रिमाइंडर सहमति:', 'स्मरणपत्र संमती:')}{' '}
                         {apt.consentReminders
-                          ? lang === 'en' ? 'Granted' : 'दी गई'
-                          : lang === 'en' ? 'Not granted / Withdrawn' : 'नहीं दी / वापस ली'}
+                          ? tr(lang, 'Granted', 'दी गई', 'दिलेली')
+                          : tr(lang, 'Not granted / Withdrawn', 'नहीं दी / वापस ली', 'नाही / मागे घेतली')}
                       </p>
                       {apt.status === 'Confirmed' && (
                         <div className="pt-1.5 flex items-center gap-4">
@@ -441,7 +453,7 @@ export function RequestsDrawer({
                               onClick={() => onWithdrawReminderConsent(apt.id)}
                               className="text-ink underline underline-offset-2 hover:text-forest cursor-pointer"
                             >
-                              {lang === 'en' ? 'Withdraw SMS consent' : 'SMS सहमति वापस लें'}
+                              {tr(lang, 'Withdraw SMS consent', 'SMS सहमति वापस लें', 'SMS संमती मागे घ्या')}
                             </button>
                           )}
                           <button
@@ -449,7 +461,7 @@ export function RequestsDrawer({
                             onClick={() => onCancelAppointment(apt.id)}
                             className="text-emergency underline underline-offset-2 cursor-pointer"
                           >
-                            {lang === 'en' ? 'Cancel visit' : 'रद्द करें'}
+                            {tr(lang, 'Cancel visit', 'रद्द करें', 'भेट रद्द करा')}
                           </button>
                         </div>
                       )}
@@ -462,7 +474,7 @@ export function RequestsDrawer({
             {grievances.length > 0 && (
               <div className="space-y-3">
                 <h3 className="text-xs font-medium text-ink-muted">
-                  {lang === 'en' ? 'Grievances' : 'शिकायतें'} ({grievances.length})
+                  {tr(lang, 'Grievances', 'शिकायतें', 'तक्रारी')} ({grievances.length})
                 </h3>
                 <div className="divide-y divide-border-hairline border-t border-b border-border-hairline">
                   {grievances.map((grv) => (
@@ -479,7 +491,7 @@ export function RequestsDrawer({
                           onClick={() => onWithdrawGrievance(grv.id)}
                           className="pt-1 text-emergency underline underline-offset-2 cursor-pointer"
                         >
-                          {lang === 'en' ? 'Withdraw grievance' : 'शिकायत वापस लें'}
+                          {tr(lang, 'Withdraw grievance', 'शिकायत वापस लें', 'तक्रार मागे घ्या')}
                         </button>
                       )}
                     </div>
@@ -491,7 +503,7 @@ export function RequestsDrawer({
             {dpdpRequests.length > 0 && (
               <div className="space-y-3">
                 <h3 className="text-xs font-medium text-ink-muted">
-                  {lang === 'en' ? 'DPDP Data Requests' : 'DPDP डेटा अनुरोध'} ({dpdpRequests.length})
+                  {tr(lang, 'DPDP Data Requests', 'DPDP डेटा अनुरोध', 'DPDP डेटा विनंत्या')} ({dpdpRequests.length})
                 </h3>
                 <div className="divide-y divide-border-hairline border-t border-b border-border-hairline">
                   {dpdpRequests.map((req) => (

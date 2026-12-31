@@ -5,9 +5,16 @@ import type {
   DpdpRequestRecord,
   EstimateLineItem,
   GrievanceRecord,
+  Language,
   TariffCategory,
   TariffItem,
 } from '../types/hospital';
+
+export function tr(lang: Language, en: string, hi: string, mr: string): string {
+  if (lang === 'hi') return hi;
+  if (lang === 'mr') return mr;
+  return en;
+}
 
 export interface BedSummary {
   totalBeds: number;
@@ -40,8 +47,11 @@ export function filterTariffItems(
     return (
       item.name.en.toLowerCase().includes(trimmed) ||
       item.name.hi.toLowerCase().includes(trimmed) ||
+      item.name.mr.toLowerCase().includes(trimmed) ||
       item.code.toLowerCase().includes(trimmed) ||
-      item.inclusions.en.toLowerCase().includes(trimmed)
+      item.inclusions.en.toLowerCase().includes(trimmed) ||
+      item.inclusions.hi.toLowerCase().includes(trimmed) ||
+      item.inclusions.mr.toLowerCase().includes(trimmed)
     );
   });
 }
@@ -56,7 +66,8 @@ export function filterDoctors(doctors: Doctor[], departmentId: string, query: st
       doc.registrationNumber.toLowerCase().includes(trimmed) ||
       doc.qualifications.toLowerCase().includes(trimmed) ||
       doc.designation.en.toLowerCase().includes(trimmed) ||
-      doc.designation.hi.toLowerCase().includes(trimmed)
+      doc.designation.hi.toLowerCase().includes(trimmed) ||
+      doc.designation.mr.toLowerCase().includes(trimmed)
     );
   });
 }
@@ -231,6 +242,7 @@ export function buildTariffCsv(items: TariffItem[]): string {
     'Code',
     'Service Name (EN)',
     'Service Name (HI)',
+    'Service Name (MR)',
     'Category',
     'Unit',
     'General Ward (INR)',
@@ -245,6 +257,7 @@ export function buildTariffCsv(items: TariffItem[]): string {
       item.code,
       item.name.en,
       item.name.hi,
+      item.name.mr,
       item.category,
       item.unit.en,
       item.generalInr,
